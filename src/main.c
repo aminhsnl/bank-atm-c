@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <windows.h> //for ANSII ESCAPE CODE to work properly
 #include <string.h>
+#include <unistd.h> // for Sleep(x) function to work
 
 //THIS CODE IS TAKEN FROM STACKOVERFLOW FOR CHANGING COLOR OF PRINTED TEXT IN CONSOLE
 #define RESET   "\033[0m"
@@ -21,6 +22,7 @@
 
 char username[20]; //global variable for login credential
 char password[20]; //global variable for password credential
+short int atm_menu_access; 
 
 void console_clear();
 int login(const char *username, const char *password); //LOGIN WINDOW
@@ -57,9 +59,33 @@ int main() {
     //scanf("%19s", pass);
  
     check_pass(username, password); //Error-handling function (whenever the credentials are wrong)
-    printf("Print if check didnt work");
+
+    //check_pass passed the test, login confirmed successfully:
+
+    //ATM MENU (after login)
+    console_clear();
+    short int atm_menu_input;
+    printf(CYAN"    #    ####### #     #             #     # ####### #     # #     #\n   # #      #    ##   ##             ##   ## #       ##    # #     #\n  #   #     #    # # # #             # # # # #       # #   # #     #\n #     #    #    #  #  #             #  #  # #####   #  #  # #     #\n #######    #    #     #             #     # #       #   # # #     #\n #     #    #    #     #             #     # #       #    ## #     #\n #     #    #    #     #             #     # ####### #     #  #####\n\n\n"RESET);
+    printf("1. Balance\n");
+    printf("2. Deposit\n");
+    printf("3. Withdraw\n");
+    printf("4. Change PIN\n");
+    printf("5. Transaction History\n");
+    printf("\n\n");
+    printf("0. Logout\n\n");
+    printf("Enter the number of operation: ");
+    scanf("%d", &atm_menu_input);
+
+    console_clear();
+    //printf("Print if check didnt work"); it worked
 }
 
+
+// FUNCTIONS
+// FUNCTIONS
+// FUNCTIONS
+// FUNCTIONS
+// FUNCTIONS
 
 int login(const char *username, const char *password) {
     printf("Your " GREEN "Username: " RESET);
@@ -71,19 +97,43 @@ int login(const char *username, const char *password) {
 int check_pass(const char *username, const char *password) {
     const char *x = username;
     const char *y = password;
-    int check_pass_true
+    int check_pass_true;
 
     //for the sake of testing
     char test_username[20] = "test1";
     char test_password[20] = "test1234";
 
+    // FOR ADMINISTRATOR MENU
+    char admin_username[10] = "admin";
+    char admin_password[10] = "admin";
 
     if (strcmp(username, test_username) == 0 && strcmp(password, test_password) == 0) {
         console_clear();
         printf(GREEN"Access permitted.\n\n\n"RESET);
+        atm_menu_access = 1;
+    } else if (strcmp(username, admin_username) == 0 && strcmp(password, admin_password) == 0) {
+        console_clear();
+        printf(GREEN"Access permitted.\n\n"RESET);
+        Sleep(1000);
+        printf(YELLOW"Admin panel loading: \n"RESET); //ANIMATED ADMIN PANEL LOADING
+            
+        for(int i = 1 ; i <= 25 ; i++)
+        {
+            Sleep(10);
+            printf("\r");
+            printf(YELLOW"[ "RESET);
+            for(int j = 1 ; j <= i ; j++)
+            {   
+                printf(GREEN"|"RESET);
+            }
+        }
+        printf(YELLOW" ]"RESET);
+        Sleep(1000);
+
     } else {
         console_clear();
         printf(RED"Access denied.\n\n\n"RESET);
+        atm_menu_access = 0;
         exit(1);
     }
 }
