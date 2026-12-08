@@ -71,6 +71,7 @@ int login(const char *username, const char *password) {
 int check_pass(const char *username, const char *password) {
     const char *x = username;
     const char *y = password;
+    int check_pass_true
 
     //for the sake of testing
     char test_username[20] = "test1";
