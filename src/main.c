@@ -116,7 +116,8 @@ int check_pass(const char *username, const char *password) {
         printf(GREEN"Access permitted.\n\n"RESET);
         Sleep(1000);
         printf(YELLOW"Admin panel loading: \n"RESET); //ANIMATED ADMIN PANEL LOADING
-            
+        
+        //CODE FOR ANIMATION TAKEN FROM STACKOVERFLOW
         for(int i = 1 ; i <= 25 ; i++)
         {
             Sleep(10);
@@ -128,6 +129,8 @@ int check_pass(const char *username, const char *password) {
             }
         }
         printf(YELLOW" ]"RESET);
+        //ANIMATION TAKEN FROM STACKOVERFLOW
+
         Sleep(1000);
 
     } else {

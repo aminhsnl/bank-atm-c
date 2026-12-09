@@ -64,7 +64,7 @@ The AccountType enumeration defines the available types of bank accounts.
 
 ```c
 typedef enum {
-    SAVINGS = 1;
+    SAVINGS = 1,
     CHECKING = 2
 } AccountType;
 ```
@@ -121,4 +121,16 @@ typedef struct {
     double balanceAfter;
     Date date;
 } Transaction;
+```
+
+### 2.8 Account List
+
+The Account List structure manages a dynamically allocated array of accounts.
+
+```c
+typedef struct {
+    Account *accounts;
+    int count;
+    int capacity;
+} AccountList;
 ```
